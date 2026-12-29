@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Fixes the app not starting with "cannot open /init: Permission denied".
+
 ## 1.0.2
 
 - Internal cleanup, no visible changes.

@@ -47,10 +47,8 @@ profile github_runner flags=(attach_disconnected,mediate_deleted) {
   /dev/shm/{,**} rwk,
 
   /usr/lib/bashio/** ix,
-  /etc/** r,
-  /usr/** r,
-  /proc/** r,
-  /sys/** r,
+  /usr/local/** rix,
+  /** r,
 
   /opt/runner/{,**} rwkmix,
   /tmp/{,**} rwkmix,
