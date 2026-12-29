@@ -1,0 +1,20 @@
+configuration:
+  log_level:
+    name: Log level
+    description: How much detail the app writes to its log.
+  github_url:
+    name: Repository URL
+    description: >-
+      URL of the GitHub repository or organization this runner takes jobs
+      from.
+  runner_token:
+    name: Registration token
+    description: >-
+      Token from Settings > Actions > Runners > New self-hosted runner in
+      GitHub. Only needed for the first start. It expires after one hour.
+  runner_name:
+    name: Runner name
+    description: Name shown in GitHub.
+  runner_labels:
+    name: Runner labels
+    description: Comma-separated labels that workflows use in runs-on.

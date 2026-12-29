@@ -1,0 +1,57 @@
+#include <tunables/global>
+
+profile github_runner flags=(attach_disconnected,mediate_deleted) {
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+  #include <abstractions/ssl_certs>
+
+  capability chown,
+  capability dac_override,
+  capability dac_read_search,
+  capability fowner,
+  capability fsetid,
+  capability kill,
+  capability setgid,
+  capability setuid,
+
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+  network unix,
+  network netlink raw,
+  network netlink dgram,
+
+  signal (send) set=(kill,term,int,hup,cont),
+  signal (send,receive) peer=@{profile_name},
+  unix,
+
+  /init ix,
+  /bin/** ix,
+  /sbin/** ix,
+  /usr/bin/** ix,
+  /usr/sbin/** ix,
+  /usr/lib/** mix,
+  /usr/libexec/** ix,
+  /run/{s6,s6-rc*,service}/** ix,
+  /package/** ix,
+  /command/** ix,
+  /etc/s6-overlay/** rwix,
+  /run/{,**} rwk,
+  /dev/tty rw,
+  /dev/pts/* rw,
+  /dev/shm/{,**} rwk,
+
+  /usr/lib/bashio/** ix,
+  /etc/** r,
+  /usr/** r,
+  /proc/** r,
+  /sys/** r,
+
+  /opt/runner/{,**} rwkmix,
+  /tmp/{,**} rwkmix,
+  /var/tmp/{,**} rwk,
+  /root/{,**} rwkmix,
+  /data/{,**} rwk,
+  /app_configs/{,**} rwk,
+}

@@ -1,0 +1,27 @@
+name: GitHub Actions runner
+version: 1.0.0
+slug: github_runner
+description: Self-hosted GitHub Actions runner that can manage apps and their config folders
+url: https://github.com/DaanVervacke/ha-apps/tree/main/github_runner
+image: ghcr.io/daanvervacke/app-github-runner
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+hassio_api: true
+hassio_role: manager
+map:
+  - type: all_app_configs
+    read_only: false
+options:
+  log_level: info
+  github_url: null
+  runner_name: home-assistant
+  runner_labels: home-assistant
+schema:
+  log_level: list(trace|debug|info|notice|warning|error|fatal)
+  github_url: url
+  runner_token: password?
+  runner_name: str
+  runner_labels: str

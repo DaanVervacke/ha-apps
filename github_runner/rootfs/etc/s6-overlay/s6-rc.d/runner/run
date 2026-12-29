@@ -1,0 +1,7 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+
+bashio::log.info "Starting runner..."
+
+cd /opt/runner || bashio::exit.nok "Runner folder is missing"
+exec ./run.sh
