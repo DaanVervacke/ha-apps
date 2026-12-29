@@ -1,4 +1,4 @@
-FROM ghcr.io/home-assistant/base-ubuntu:24.04
+FROM ghcr.io/home-assistant/base-ubuntu:26.04
 
 ARG TARGETARCH
 ARG RUNNER_VERSION=2.339.1
