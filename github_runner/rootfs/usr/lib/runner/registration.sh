@@ -31,6 +31,24 @@ registration::restore() {
   registration::copy "${registration_backup_dir}" "${runner_dir}"
 }
 
+registration::is_complete() {
+  bashio::fs.file_exists "${runner_dir}/.credentials_rsaparams"
+}
+
+registration::exists() {
+  bashio::fs.file_exists "${runner_dir}/.runner"
+}
+
+registration::register() {
+  cd "${runner_dir}" || return 1
+  ./config.sh --unattended --replace \
+    --url "$(bashio::config 'github_url')" \
+    --token "$(bashio::config 'runner_token')" \
+    --name "$(bashio::config 'runner_name')" \
+    --labels "$(bashio::config 'runner_labels')" \
+    --work /tmp/work
+}
+
 registration::clear() {
   local file
   for file in "${registration_files[@]}"; do

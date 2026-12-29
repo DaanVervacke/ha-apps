@@ -18,6 +18,8 @@ Self-hosted GitHub Actions runner that can manage apps and their config folders.
 1. Change the app, raise `version` in its `config.yaml` and add an entry to its `CHANGELOG.md`.
 2. Push to `main`. The **Builder** workflow builds and publishes the images for that version.
 
+To rebuild every app without a change, run **Builder** from the **Actions** tab on `main`.
+
 The first time an image is published, make it public under **Packages** on GitHub.
 
 [aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg

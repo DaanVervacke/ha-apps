@@ -41,27 +41,12 @@ jobs:
           CHANGED_FILES: ${{ steps.changed_files.outputs.all_changed_files }}
           EVENT: ${{ github.event_name }}
         run: |
-          changed_apps=()
-          read -ra all_apps <<< "${APPS}"
-
-          if [[ "${EVENT}" == workflow_dispatch || -z "${CHANGED_FILES}" || "${CHANGED_FILES}" =~ \.github/workflows/(builder|build-app)\.yaml ]]; then
-            changed_apps=("${all_apps[@]}")
-          else
-            for app in "${all_apps[@]}"; do
-              for file in ${MONITORED_FILES}; do
-                if [[ "${CHANGED_FILES}" =~ (^|[[:space:]])${app}/${file} ]]; then
-                  changed_apps+=("${app}")
-                  break
-                fi
-              done
-            done
-          fi
-
-          if [[ ${#changed_apps[@]} -gt 0 ]]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "changed_apps=$(jq -nc '$ARGS.positional' --args "${changed_apps[@]}")" >> "$GITHUB_OUTPUT"
-          else
+          apps=$(.github/scripts/changed-apps.sh)
+          echo "changed_apps=${apps}" >> "$GITHUB_OUTPUT"
+          if [[ "${apps}" == "[]" ]]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
   build-app:
@@ -79,5 +64,5 @@ jobs:
     uses: ./.github/workflows/build-app.yaml
     with:
       app: ${{ matrix.app }}
-      publish: ${{ github.event_name != 'pull_request' }}
+      publish: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     secrets: inherit

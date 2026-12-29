@@ -65,5 +65,16 @@ jobs:
           find . -type f \( \
               -path '*/rootfs/etc/s6-overlay/s6-rc.d/*' \( -name run -o -name finish \) \
               -o -path '*/rootfs/usr/lib/*' -name '*.sh' \
+              -o -path './.github/scripts/*' -name '*.sh' \
             \) -print0 \
             | xargs -0 shellcheck -x -s bash
+
+  scripts:
+    name: Script tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Test changed-apps.sh
+        run: .github/scripts/changed-apps.test.sh
