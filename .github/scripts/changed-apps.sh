@@ -9,7 +9,7 @@ if [[ "${EVENT}" == workflow_dispatch || -z "${CHANGED_FILES}" || "${CHANGED_FIL
 else
   for app in "${all_apps[@]}"; do
     for file in ${MONITORED_FILES}; do
-      if [[ "${CHANGED_FILES}" =~ (^|[[:space:]])${app}/${file} ]]; then
+      if [[ "${CHANGED_FILES}" =~ (^|[[:space:]])${app}/${file}($|/|[[:space:]]) ]]; then
         changed_apps+=("${app}")
         break
       fi

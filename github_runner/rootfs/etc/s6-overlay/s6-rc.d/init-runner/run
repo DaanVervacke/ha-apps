@@ -7,8 +7,8 @@ bashio::log.level "$(bashio::config 'log_level')"
 
 registration::restore
 
-if registration::exists; then
-  if registration::is_complete; then
+if bashio::fs.file_exists "${runner_dir}/.runner"; then
+  if bashio::fs.file_exists "${runner_dir}/.credentials_rsaparams"; then
     bashio::log.info "Runner is registered."
     exit 0
   fi

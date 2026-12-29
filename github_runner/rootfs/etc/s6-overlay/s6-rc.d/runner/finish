@@ -5,7 +5,8 @@ source /usr/lib/runner/registration.sh
 
 bashio::log.level "$(bashio::config 'log_level')"
 
-exit_code_container=$(</run/s6-linux-init-container-results/exitcode)
+readonly results=/run/s6-linux-init-container-results/exitcode
+exit_code_container=$(<"${results}")
 readonly exit_code_container
 readonly exit_code_service="${1}"
 readonly exit_code_signal="${2}"
@@ -20,12 +21,11 @@ if [[ "${exit_code}" -eq 256 ]]; then
 fi
 
 if [[ "${exit_code}" -ne 0 && "${exit_code_container}" -eq 0 ]]; then
-  echo "${exit_code}" >/run/s6-linux-init-container-results/exitcode
+  echo "${exit_code}" >"${results}"
 fi
 
-readonly killed_by_other_signal=$((exit_code_service == 256 && exit_code_signal != 15))
-if [[ "${exit_code}" -ne 0 && "${killed_by_other_signal}" -eq 0 ]]; then
+if [[ "${exit_code}" -eq 0 ]]; then
+  bashio::log.info "Runner restarting..."
+elif [[ "${exit_code_service}" -ne 256 || "${exit_code_signal}" -eq 15 ]]; then
   exec /run/s6/basedir/bin/halt
 fi
-
-bashio::log.info "Runner restarting..."

@@ -1,10 +1,8 @@
 #!/command/with-contenv bashio
 # shellcheck shell=bash
-# shellcheck source=github_runner/rootfs/usr/lib/runner/registration.sh
-source /usr/lib/runner/registration.sh
 
 bashio::log.level "$(bashio::config 'log_level')"
 bashio::log.info "Starting runner..."
 
-cd "${runner_dir}" || bashio::exit.nok "Runner folder is missing"
+cd /opt/runner || bashio::exit.nok "Runner folder is missing"
 exec ./run.sh

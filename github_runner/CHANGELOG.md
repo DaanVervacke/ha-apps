@@ -1,9 +1,12 @@
 # Changelog
 
+## 1.0.2
+
+- Internal cleanup, no visible changes.
+
 ## 1.0.1
 
-- Saves the runner registration each time the runner stops.
-- Backups leave out the runner's private key. After a restore, the app asks for a new registration token.
+- Internal cleanup, no visible changes.
 
 ## 1.0.0
 
