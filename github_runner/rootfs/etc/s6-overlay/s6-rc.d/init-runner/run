@@ -1,29 +1,19 @@
 #!/command/with-contenv bashio
 # shellcheck shell=bash
-
-readonly runner_dir=/opt/runner
-readonly saved=/data/runner
-readonly registration_files=(
-  .runner
-  .runner_migrated
-  .credentials
-  .credentials_migrated
-  .credentials_rsaparams
-  .env
-)
+# shellcheck source=github_runner/rootfs/usr/lib/runner/registration.sh
+source /usr/lib/runner/registration.sh
 
 bashio::log.level "$(bashio::config 'log_level')"
 
-mkdir -p "${saved}"
-for file in "${registration_files[@]}"; do
-  if bashio::fs.file_exists "${saved}/${file}"; then
-    cp "${saved}/${file}" "${runner_dir}/"
-  fi
-done
+registration::restore
 
 if bashio::fs.file_exists "${runner_dir}/.runner"; then
-  bashio::log.info "Runner is registered."
-  exit 0
+  if bashio::fs.file_exists "${runner_dir}/.credentials_rsaparams"; then
+    bashio::log.info "Runner is registered."
+    exit 0
+  fi
+  bashio::log.warning "Runner credentials are missing, for example after a restore from backup. Registering again."
+  registration::clear
 fi
 
 bashio::config.require 'runner_token' "The runner is not registered yet"
@@ -38,9 +28,5 @@ cd "${runner_dir}" || bashio::exit.nok "Runner folder is missing"
   --work /tmp/work \
   || bashio::exit.nok "Registration failed. A registration token expires one hour after you create it."
 
-for file in "${registration_files[@]}"; do
-  if bashio::fs.file_exists "${runner_dir}/${file}"; then
-    cp "${runner_dir}/${file}" "${saved}/"
-  fi
-done
+registration::save
 bashio::log.info "Runner registered. You can clear the registration token."

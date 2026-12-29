@@ -10,6 +10,8 @@ arch:
 init: false
 hassio_api: true
 hassio_role: manager
+backup_exclude:
+  - runner/.credentials*
 map:
   - type: all_app_configs
     read_only: false

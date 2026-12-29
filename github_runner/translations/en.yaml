@@ -6,7 +6,8 @@ configuration:
     name: Repository URL
     description: >-
       URL of the GitHub repository or organization this runner takes jobs
-      from.
+      from. Changing it after registration has no effect. Reinstall the app
+      to switch.
   runner_token:
     name: Registration token
     description: >-
@@ -14,7 +15,10 @@ configuration:
       GitHub. Only needed for the first start. It expires after one hour.
   runner_name:
     name: Runner name
-    description: Name shown in GitHub.
+    description: >-
+      Name shown in GitHub. Changing it after registration has no effect.
   runner_labels:
     name: Runner labels
-    description: Comma-separated labels that workflows use in runs-on.
+    description: >-
+      Comma-separated labels that workflows use in runs-on. Changing them
+      after registration has no effect.

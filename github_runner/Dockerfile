@@ -18,7 +18,8 @@ RUN case "${TARGETARCH}" in \
     && /opt/runner/bin/installdependencies.sh \
     && rm -rf /var/lib/apt/lists/*
 
-ENV RUNNER_ALLOW_RUNASROOT=1
+ENV RUNNER_ALLOW_RUNASROOT=1 \
+    DOTNET_EnableWriteXorExecute=0
 
 COPY rootfs /
 
@@ -28,7 +29,5 @@ RUN chmod a+x \
     /etc/s6-overlay/s6-rc.d/runner/finish
 
 LABEL \
-    org.opencontainers.image.title="Home Assistant App: GitHub Actions runner" \
-    org.opencontainers.image.description="Self-hosted GitHub Actions runner that can manage apps and their config folders" \
     org.opencontainers.image.source="https://github.com/DaanVervacke/ha-apps" \
     org.opencontainers.image.licenses="MIT"

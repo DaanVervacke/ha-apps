@@ -19,7 +19,7 @@ jobs:
       apps: ${{ steps.apps.outputs.addons_list }}
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Find app directories
         id: apps
@@ -34,10 +34,10 @@ jobs:
         path: ${{ fromJson(needs.find.outputs.apps) }}
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Run the app linter
-        uses: frenck/action-app-linter@v2.21.3
+        uses: frenck/action-app-linter@479f4f053b96ed00a83ce2c7d8f858e22475aa98
         with:
           path: "./${{ matrix.path }}"
 
@@ -46,21 +46,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Parse AppArmor profiles
         run: |
           find . -name apparmor.txt -print0 \
-            | xargs -0 -n1 sudo apparmor_parser --skip-kernel-load --skip-cache -Q
+            | xargs -0 -n1 sudo apparmor_parser -Q --skip-cache
 
   shellcheck:
     name: ShellCheck
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Run ShellCheck
         run: |
-          find . -path '*/rootfs/etc/s6-overlay/s6-rc.d/*' -type f \( -name run -o -name finish \) -print0 \
-            | xargs -0 shellcheck -s bash
+          find . -type f \( \
+              -path '*/rootfs/etc/s6-overlay/s6-rc.d/*' \( -name run -o -name finish \) \
+              -o -path '*/rootfs/usr/lib/*' -name '*.sh' \
+            \) -print0 \
+            | xargs -0 shellcheck -x -s bash
