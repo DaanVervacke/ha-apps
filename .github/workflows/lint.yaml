@@ -1,0 +1,66 @@
+name: Lint
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  find:
+    name: Find apps
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.apps.outputs.addons_list }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Find app directories
+        id: apps
+        uses: home-assistant/actions/helpers/find-addons@07f46fd2e19967768b5fd3000f91f857452b767c
+
+  lint:
+    name: Lint app ${{ matrix.path }}
+    runs-on: ubuntu-latest
+    needs: find
+    strategy:
+      matrix:
+        path: ${{ fromJson(needs.find.outputs.apps) }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Run the app linter
+        uses: frenck/action-app-linter@v2.21.3
+        with:
+          path: "./${{ matrix.path }}"
+
+  apparmor:
+    name: AppArmor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Parse AppArmor profiles
+        run: |
+          find . -name apparmor.txt -print0 \
+            | xargs -0 -n1 sudo apparmor_parser --skip-kernel-load --skip-cache -Q
+
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Run ShellCheck
+        run: |
+          find . -path '*/rootfs/etc/s6-overlay/s6-rc.d/*' -type f \( -name run -o -name finish \) -print0 \
+            | xargs -0 shellcheck -s bash
