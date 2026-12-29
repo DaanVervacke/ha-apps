@@ -1,5 +1,5 @@
 name: GitHub Actions runner
-version: "1.0.3"
+version: "1.0.4"
 slug: github_runner
 description: Self-hosted GitHub Actions runner that can manage apps and their config folders
 url: https://github.com/DaanVervacke/ha-apps/tree/main/github_runner

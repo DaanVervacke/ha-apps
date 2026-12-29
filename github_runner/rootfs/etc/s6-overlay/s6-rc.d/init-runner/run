@@ -20,7 +20,7 @@ bashio::config.require 'runner_token' "The runner is not registered yet"
 
 bashio::log.info "Registering runner $(bashio::config 'runner_name')..."
 registration::register \
-  || bashio::exit.nok "Registration failed. A registration token expires one hour after you create it."
+  || bashio::exit.nok "Registration failed, see the error above."
 
 registration::save
 bashio::log.info "Runner registered. You can clear the registration token."

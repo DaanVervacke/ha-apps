@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- Fixes registration failing with "Access to the path '/' is denied".
+- The registration error no longer blames the token for every failure.
+
 ## 1.0.3
 
 - Fixes the app not starting with "cannot open /init: Permission denied".
